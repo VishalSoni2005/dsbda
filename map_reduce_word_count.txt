@@ -1,0 +1,43 @@
+# MAP FUNCTION
+def mapper(text):
+    words = text.split()
+    mapped = []
+
+    for word in words:
+        # Normalize word (lowercase + remove punctuation)
+        word = word.lower().strip(".,!?;:\"()[]{}")
+        if word:
+            mapped.append((word, 1))
+
+    return mapped
+
+
+# REDUCE FUNCTION
+def reducer(mapped_data):
+    reduced = {}
+
+    for word, count in mapped_data:
+        if word in reduced:
+            reduced[word] += count
+        else:
+            reduced[word] = count
+
+    return reduced
+
+
+# MAIN DRIVER CODE
+if __name__ == "__main__":
+    # Read input file
+    with open("input.txt", "r") as file:
+        text = file.read()
+
+    # Map phase
+    mapped_data = mapper(text)
+
+    # Reduce phase
+    word_count = reducer(mapped_data)
+
+    # Output result
+    print("Word Count Results:\n")
+    for word, count in sorted(word_count.items()):
+        print(f"{word}: {count}")

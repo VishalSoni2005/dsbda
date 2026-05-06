@@ -1,0 +1,23 @@
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+url = "https://books.toscrape.com/"
+response = requests.get(url)
+soup = BeautifulSoup(response.text)
+
+books = soup.find_all("article", class_="product_pod")
+data = []
+
+for book in books:
+    title = book.h3.a["title"]
+    price = book.find("p", class_="price_color").text
+    rating_class = book.find("p")["class"][1]
+    customer = "Vishal"
+    comment = f"{title} is a very good book."
+    tag = "Books"
+
+    data.append([title, customer, rating_class, comment, tag, price])
+
+df = pd.DataFrame(data, columns=['title', 'price', 'review', 'tag', 'customer', 'comments'])
+df.head()
